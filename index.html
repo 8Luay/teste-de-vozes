@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qual voz conta a história?</title>
+<meta name="claude:search" content="A short blind listening test in Brazilian Portuguese. Listeners play five synthetic narrator voices reading the same bedtime story, rate each from 1 to 5, mark children's names that were pronounced wrong and copy a one-line result to share. Night-sky look with a moon over a window.">
+<link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&display=swap" rel=stylesheet>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1b1d3a);--night:#25285a;--ink:light-dark(#22213a,#f3f0ff);--soft:light-dark(#5b5a75,#c4c1e0);--card:light-dark(#ffffff,#24274d);--line:light-dark(#ece3d6,#3a3e72);--acc:#ff7a66;--moon:#ffe9a8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--night);color:#f3f0ff;padding:28px 16px 0}
+.top{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+h1{font:800 clamp(34px,6vw,52px)/1.05 'Baloo 2',sans-serif;margin:0 0 12px}
+header p{margin:0 0 10px;color:#d9d6f5;max-width:34em}header .en{font-size:14px;color:#aaa6d6}
+svg{width:100%;height:auto;display:block}
+main{max-width:1000px;margin:auto;padding:24px 16px 60px}
+h2{font:800 28px/1.1 'Baloo 2',sans-serif;margin:32px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+h3{font:800 24px/1 'Baloo 2',sans-serif;margin:0 0 10px}
+.q{margin:14px 0 6px;font-weight:700;font-size:15px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#2a1410;cursor:pointer;width:100%}
+button.names{background:transparent;color:var(--ink);margin-top:14px}button[aria-pressed=true]{background:var(--moon);border-color:var(--moon);color:#2a1410}
+button:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.stars,.row,.chips{display:flex;flex-wrap:wrap;gap:6px}
+label{cursor:pointer}input{position:absolute;opacity:0;width:1px;height:1px}
+.star span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:2px solid var(--line);font-weight:700}
+.star input:checked+span{background:var(--acc);border-color:var(--acc);color:#2a1410}
+.pill,.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--line);font-size:15px}
+.pill:has(input:checked){background:var(--acc);border-color:var(--acc);color:#2a1410}
+.chip:has(input:checked){background:light-dark(#ffe1dc,#5a2d3a);border-color:var(--acc);text-decoration:line-through}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;min-height:90px;font:15px/1.4 ui-monospace,monospace;padding:10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin-top:10px}
+.send{max-width:420px}.note{color:var(--soft);font-size:14px}
+@media(max-width:640px){.top{grid-template-columns:1fr}header svg{max-width:320px;margin:auto}}
+@media(prefers-reduced-motion:no-preference){.tw{animation:tw 3s ease-in-out infinite alternate}@keyframes tw{to{opacity:.35}}}
+</style></head><body>
+<header><div class=top><div>
+<h1>Qual voz conta melhor a história?</h1>
+<p>Estamos escolhendo uma voz para ler histórias infantis em português do Brasil. Ouça 5 vozes lendo a mesma página, dê uma nota e marque os nomes ditos errado. Leva uns 5 minutos.</p>
+<p class=en>Blind test of 5 synthetic voices. Best answered by native Brazilian Portuguese speakers.</p></div>
+<svg viewBox="0 0 400 260" role=img aria-label="Uma lua e estrelas vistas por uma janela à noite">
+<rect x="70" y="20" width="260" height="240" rx="18" fill="#30346e"/><rect x="82" y="32" width="236" height="228" rx="10" fill="#1b1d3a"/>
+<path d="M200 32v228M82 140h236" stroke="#30346e" stroke-width="10"/>
+<circle cx="258" cy="88" r="34" fill="#ffe9a8"/><circle cx="244" cy="78" r="30" fill="#1b1d3a"/>
+<g fill="#ffe9a8"><circle class=tw cx="120" cy="70" r="3"/><circle class=tw cx="160" cy="100" r="2" style="animation-delay:1s"/><circle class=tw cx="140" cy="185" r="2.5" style="animation-delay:.5s"/><circle class=tw cx="285" cy="190" r="3" style="animation-delay:1.5s"/><circle class=tw cx="236" cy="212" r="2"/></g>
+<path d="M60 260h280" stroke="#ff7a66" stroke-width="12" stroke-linecap="round"/></svg>
+</div></header>
+<main>
+<h2>Antes de começar</h2>
+<p class=q>Português do Brasil é sua língua materna?</p>
+<div class=who><label class=pill><input type=radio name=who id=who-br value=BR>Sim, sou do Brasil</label><label class=pill><input type=radio name=who id=who-pt value=PT>Falo português de Portugal</label><label class=pill><input type=radio name=who id=who-x value=outro>Não</label></div>
+<p class=note>A página da história e os nomes são fictícios. Nenhum dado é enviado: você mesmo copia o resultado.</p>
+<h2>As 5 vozes</h2>
+<div class=grid><article class=card id="v-A"><h3>Voz A</h3>
+<button type=button class=play data-src="audio/A.mp3">Ouvir a história (20 s)</button>
+<p class=q>Nota para ler uma história de dormir</p><div class=stars role=radiogroup aria-label="Nota da voz A"><label class=star><input type=radio name="s-A" id="s-A1" value=1><span>1</span></label><label class=star><input type=radio name="s-A" id="s-A2" value=2><span>2</span></label><label class=star><input type=radio name="s-A" id="s-A3" value=3><span>3</span></label><label class=star><input type=radio name="s-A" id="s-A4" value=4><span>4</span></label><label class=star><input type=radio name="s-A" id="s-A5" value=5><span>5</span></label></div>
+<p class=q>Soa como português do Brasil?</p><div class=row>
+<label class=pill><input type=radio name="b-A" id="b-Ay" value=sim>Sim</label>
+<label class=pill><input type=radio name="b-A" id="b-An" value=não>Não</label></div>
+<button type=button class="play names" data-l="A">Ouvir os 8 nomes</button>
+<p class=q>Marque os nomes ditos errado</p><div class=chips><label class=chip><input type=checkbox id="w-A0" data-n="Maria Clara">Maria Clara</label><label class=chip><input type=checkbox id="w-A1" data-n="Heitor">Heitor</label><label class=chip><input type=checkbox id="w-A2" data-n="Ísis">Ísis</label><label class=chip><input type=checkbox id="w-A3" data-n="Kauã">Kauã</label><label class=chip><input type=checkbox id="w-A4" data-n="Thayla">Thayla</label><label class=chip><input type=checkbox id="w-A5" data-n="Ryan">Ryan</label><label class=chip><input type=checkbox id="w-A6" data-n="Wellington">Wellington</label><label class=chip><input type=checkbox id="w-A7" data-n="Tiago">Tiago</label></div></article><article class=card id="v-B"><h3>Voz B</h3>
+<button type=button class=play data-src="audio/B.mp3">Ouvir a história (20 s)</button>
+<p class=q>Nota para ler uma história de dormir</p><div class=stars role=radiogroup aria-label="Nota da voz B"><label class=star><input type=radio name="s-B" id="s-B1" value=1><span>1</span></label><label class=star><input type=radio name="s-B" id="s-B2" value=2><span>2</span></label><label class=star><input type=radio name="s-B" id="s-B3" value=3><span>3</span></label><label class=star><input type=radio name="s-B" id="s-B4" value=4><span>4</span></label><label class=star><input type=radio name="s-B" id="s-B5" value=5><span>5</span></label></div>
+<p class=q>Soa como português do Brasil?</p><div class=row>
+<label class=pill><input type=radio name="b-B" id="b-By" value=sim>Sim</label>
+<label class=pill><input type=radio name="b-B" id="b-Bn" value=não>Não</label></div>
+<button type=button class="play names" data-l="B">Ouvir os 8 nomes</button>
+<p class=q>Marque os nomes ditos errado</p><div class=chips><label class=chip><input type=checkbox id="w-B0" data-n="Maria Clara">Maria Clara</label><label class=chip><input type=checkbox id="w-B1" data-n="Heitor">Heitor</label><label class=chip><input type=checkbox id="w-B2" data-n="Ísis">Ísis</label><label class=chip><input type=checkbox id="w-B3" data-n="Kauã">Kauã</label><label class=chip><input type=checkbox id="w-B4" data-n="Thayla">Thayla</label><label class=chip><input type=checkbox id="w-B5" data-n="Ryan">Ryan</label><label class=chip><input type=checkbox id="w-B6" data-n="Wellington">Wellington</label><label class=chip><input type=checkbox id="w-B7" data-n="Tiago">Tiago</label></div></article><article class=card id="v-C"><h3>Voz C</h3>
+<button type=button class=play data-src="audio/C.mp3">Ouvir a história (20 s)</button>
+<p class=q>Nota para ler uma história de dormir</p><div class=stars role=radiogroup aria-label="Nota da voz C"><label class=star><input type=radio name="s-C" id="s-C1" value=1><span>1</span></label><label class=star><input type=radio name="s-C" id="s-C2" value=2><span>2</span></label><label class=star><input type=radio name="s-C" id="s-C3" value=3><span>3</span></label><label class=star><input type=radio name="s-C" id="s-C4" value=4><span>4</span></label><label class=star><input type=radio name="s-C" id="s-C5" value=5><span>5</span></label></div>
+<p class=q>Soa como português do Brasil?</p><div class=row>
+<label class=pill><input type=radio name="b-C" id="b-Cy" value=sim>Sim</label>
+<label class=pill><input type=radio name="b-C" id="b-Cn" value=não>Não</label></div>
+<button type=button class="play names" data-l="C">Ouvir os 8 nomes</button>
+<p class=q>Marque os nomes ditos errado</p><div class=chips><label class=chip><input type=checkbox id="w-C0" data-n="Maria Clara">Maria Clara</label><label class=chip><input type=checkbox id="w-C1" data-n="Heitor">Heitor</label><label class=chip><input type=checkbox id="w-C2" data-n="Ísis">Ísis</label><label class=chip><input type=checkbox id="w-C3" data-n="Kauã">Kauã</label><label class=chip><input type=checkbox id="w-C4" data-n="Thayla">Thayla</label><label class=chip><input type=checkbox id="w-C5" data-n="Ryan">Ryan</label><label class=chip><input type=checkbox id="w-C6" data-n="Wellington">Wellington</label><label class=chip><input type=checkbox id="w-C7" data-n="Tiago">Tiago</label></div></article><article class=card id="v-D"><h3>Voz D</h3>
+<button type=button class=play data-src="audio/D.mp3">Ouvir a história (20 s)</button>
+<p class=q>Nota para ler uma história de dormir</p><div class=stars role=radiogroup aria-label="Nota da voz D"><label class=star><input type=radio name="s-D" id="s-D1" value=1><span>1</span></label><label class=star><input type=radio name="s-D" id="s-D2" value=2><span>2</span></label><label class=star><input type=radio name="s-D" id="s-D3" value=3><span>3</span></label><label class=star><input type=radio name="s-D" id="s-D4" value=4><span>4</span></label><label class=star><input type=radio name="s-D" id="s-D5" value=5><span>5</span></label></div>
+<p class=q>Soa como português do Brasil?</p><div class=row>
+<label class=pill><input type=radio name="b-D" id="b-Dy" value=sim>Sim</label>
+<label class=pill><input type=radio name="b-D" id="b-Dn" value=não>Não</label></div>
+<button type=button class="play names" data-l="D">Ouvir os 8 nomes</button>
+<p class=q>Marque os nomes ditos errado</p><div class=chips><label class=chip><input type=checkbox id="w-D0" data-n="Maria Clara">Maria Clara</label><label class=chip><input type=checkbox id="w-D1" data-n="Heitor">Heitor</label><label class=chip><input type=checkbox id="w-D2" data-n="Ísis">Ísis</label><label class=chip><input type=checkbox id="w-D3" data-n="Kauã">Kauã</label><label class=chip><input type=checkbox id="w-D4" data-n="Thayla">Thayla</label><label class=chip><input type=checkbox id="w-D5" data-n="Ryan">Ryan</label><label class=chip><input type=checkbox id="w-D6" data-n="Wellington">Wellington</label><label class=chip><input type=checkbox id="w-D7" data-n="Tiago">Tiago</label></div></article><article class=card id="v-E"><h3>Voz E</h3>
+<button type=button class=play data-src="audio/E.mp3">Ouvir a história (20 s)</button>
+<p class=q>Nota para ler uma história de dormir</p><div class=stars role=radiogroup aria-label="Nota da voz E"><label class=star><input type=radio name="s-E" id="s-E1" value=1><span>1</span></label><label class=star><input type=radio name="s-E" id="s-E2" value=2><span>2</span></label><label class=star><input type=radio name="s-E" id="s-E3" value=3><span>3</span></label><label class=star><input type=radio name="s-E" id="s-E4" value=4><span>4</span></label><label class=star><input type=radio name="s-E" id="s-E5" value=5><span>5</span></label></div>
+<p class=q>Soa como português do Brasil?</p><div class=row>
+<label class=pill><input type=radio name="b-E" id="b-Ey" value=sim>Sim</label>
+<label class=pill><input type=radio name="b-E" id="b-En" value=não>Não</label></div>
+<button type=button class="play names" data-l="E">Ouvir os 8 nomes</button>
+<p class=q>Marque os nomes ditos errado</p><div class=chips><label class=chip><input type=checkbox id="w-E0" data-n="Maria Clara">Maria Clara</label><label class=chip><input type=checkbox id="w-E1" data-n="Heitor">Heitor</label><label class=chip><input type=checkbox id="w-E2" data-n="Ísis">Ísis</label><label class=chip><input type=checkbox id="w-E3" data-n="Kauã">Kauã</label><label class=chip><input type=checkbox id="w-E4" data-n="Thayla">Thayla</label><label class=chip><input type=checkbox id="w-E5" data-n="Ryan">Ryan</label><label class=chip><input type=checkbox id="w-E6" data-n="Wellington">Wellington</label><label class=chip><input type=checkbox id="w-E7" data-n="Tiago">Tiago</label></div></article></div>
+<h2>A melhor voz</h2><div class=who><label class=pill><input type=radio name=best id="best-A" value=A>Voz A</label><label class=pill><input type=radio name=best id="best-B" value=B>Voz B</label><label class=pill><input type=radio name=best id="best-C" value=C>Voz C</label><label class=pill><input type=radio name=best id="best-D" value=D>Voz D</label><label class=pill><input type=radio name=best id="best-E" value=E>Voz E</label></div>
+<h2>Enviar</h2>
+<div class=send><button type=button id=send>Enviar meu resultado</button>
+<p id=msg class=note role=status aria-live=polite></p>
+<textarea id=out readonly aria-label="Seu resultado"></textarea>
+<button type=button id=copy class=names>Copiar o resultado</button>
+<p class=note>Envio anônimo: só as notas acima, sem nome nem e-mail. Se quiser, cole o resultado também como comentário no post onde achou este teste. Obrigado!</p></div>
+</main>
+<script>
+{
+const L=["A", "B", "C", "D", "E"],FORM={};let cur=null,queue=[],btn=null;
+const stop=()=>{if(cur){cur.pause();cur=null}queue=[];if(btn){btn.setAttribute('aria-pressed','false');btn=null}};
+const next=()=>{const s=queue.shift();if(!s){stop();return}cur=new Audio(s);cur.onended=next;cur.play().catch(stop)};
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{const was=btn===b;stop();if(was)return;btn=b;b.setAttribute('aria-pressed','true');
+queue=b.dataset.l?[0,1,2,3,4,5,6,7].map(i=>'audio/'+b.dataset.l+i+'.mp3'):[b.dataset.src];next()}));
+const val=n=>(document.querySelector('input[name="'+n+'"]:checked')||{}).value||'-';
+const result=()=>{
+const parts=L.map(l=>{const wrong=[...document.querySelectorAll('#v-'+l+' .chip input:checked')].map(i=>i.dataset.n);
+return l+': nota '+val('s-'+l)+', BR '+val('b-'+l)+(wrong.length?', nomes errados '+wrong.join('/'):'')});
+return 'Teste de vozes | falante: '+val('who')+'\n'+parts.join('\n')+'\nMelhor: '+val('best')};
+const out=document.getElementById('out'),msg=document.getElementById('msg'),send=document.getElementById('send');
+document.getElementById('copy').addEventListener('click',async()=>{out.value=result();try{await navigator.clipboard.writeText(out.value);msg.textContent='Copiado.'}catch(e){out.focus();out.select()}});
+if(!FORM.id){send.hidden=true}
+send.addEventListener('click',async()=>{
+const rated=L.filter(l=>val('s-'+l)!=='-').length;
+if(val('who')==='-'||rated===0){msg.textContent='Responda a primeira pergunta e dê nota a pelo menos uma voz.';return}
+out.value=result();send.disabled=true;send.textContent='Enviando…';
+try{await fetch('https://docs.google.com/forms/d/e/'+FORM.id+'/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({[FORM.entry]:out.value})});
+send.textContent='Enviado, obrigado!';msg.textContent='Recebemos suas notas.'}
+catch(e){send.disabled=false;send.textContent='Enviar meu resultado';msg.textContent='Não deu para enviar. Copie o resultado e cole nos comentários.'}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
